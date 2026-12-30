@@ -1,0 +1,422 @@
+{
+  "schemaVersion": 1,
+  "profile": "conceptual",
+  "id": "job",
+  "name": "Job",
+  "description": "Owns versioned organisational position definitions, including employed, voluntary, elected, appointed and unpaid positions; not vacancies, appointments or engagements.",
+  "kind": "capability",
+  "subtype": "service",
+  "classification": "domain",
+  "ownership": "domain",
+  "designRecord": "docs/capabilities/job/capability-record.md",
+  "provides": [
+    {
+      "id": "position-definition",
+      "type": "service",
+      "description": "position definition within the stated ownership boundary."
+    },
+    {
+      "id": "position-revision",
+      "type": "service",
+      "description": "position revision within the stated ownership boundary."
+    },
+    {
+      "id": "position-query",
+      "type": "service",
+      "description": "position query within the stated ownership boundary."
+    },
+    {
+      "id": "position-events",
+      "type": "event",
+      "description": "Versioned committed position facts and recoverable outbox."
+    },
+    {
+      "id": "position-http",
+      "type": "http-api",
+      "description": "Equivalent protected HTTP mappings of typed operations."
+    },
+    {
+      "id": "position-errors",
+      "type": "errors",
+      "description": "Source-owned error definitions and safe projections."
+    },
+    {
+      "id": "position-portability",
+      "type": "service",
+      "description": "Bounded draft import, export and optional source reconciliation."
+    },
+    {
+      "id": "position-report-source",
+      "type": "data",
+      "description": "Authorised qualified report measures and source snapshots."
+    },
+    {
+      "id": "position-search-source",
+      "type": "data",
+      "description": "Authorised derived discovery contributions and withdrawals."
+    },
+    {
+      "id": "position-settings",
+      "type": "configuration",
+      "description": "Job-owned settings declarations and validation."
+    },
+    {
+      "id": "position-diagnostics",
+      "type": "service",
+      "description": "Redacted readiness and delivery reconciliation."
+    },
+    {
+      "id": "position-task-handlers",
+      "type": "service",
+      "description": "Bounded relay and retention-candidate scans."
+    },
+    {
+      "id": "position-presentation",
+      "type": "presentation",
+      "description": "Optional Positions workspace and embeddable views."
+    },
+    {
+      "id": "help-resources",
+      "type": "data",
+      "description": "Source-owned native help and contextual references."
+    },
+    {
+      "id": "internationalisation-resources",
+      "type": "data",
+      "description": "Source-owned interface messages and contribution."
+    }
+  ],
+  "requires": [
+    {
+      "id": "iam-integration",
+      "interface": "caller-resolution",
+      "optional": false,
+      "scope": "Trusted caller, scope and assurance",
+      "rationale": "Trusted caller, scope and assurance"
+    },
+    {
+      "id": "iam-integration",
+      "interface": "access-decision-port",
+      "optional": false,
+      "scope": "Current protected operation and field authority",
+      "rationale": "Current protected operation and field authority"
+    },
+    {
+      "id": "clock",
+      "interface": "current-time",
+      "optional": false,
+      "scope": "Qualified authoritative lifecycle time",
+      "rationale": "Qualified authoritative lifecycle time"
+    },
+    {
+      "id": "clock",
+      "interface": "temporal-validation",
+      "optional": false,
+      "scope": "Canonical timestamp and interval validation",
+      "rationale": "Canonical timestamp and interval validation"
+    },
+    {
+      "id": "configuration",
+      "interface": "effective-settings",
+      "optional": false,
+      "scope": "Effective scoped settings",
+      "rationale": "Effective scoped settings"
+    },
+    {
+      "id": "configuration",
+      "interface": "setting-declaration",
+      "optional": false,
+      "scope": "Job setting schema registration",
+      "rationale": "Job setting schema registration"
+    },
+    {
+      "id": "configuration",
+      "interface": "setting-change",
+      "optional": false,
+      "scope": "Authorised configuration management",
+      "rationale": "Authorised configuration management"
+    },
+    {
+      "id": "error-normalisation",
+      "interface": "normalise-error",
+      "optional": false,
+      "scope": "Safe source error projection",
+      "rationale": "Safe source error projection"
+    },
+    {
+      "id": "cryptographic",
+      "interface": "content-digests",
+      "optional": false,
+      "scope": "Canonical approval and idempotency intent",
+      "rationale": "Canonical approval and idempotency intent"
+    },
+    {
+      "id": "random-signature",
+      "interface": "generate-uuid",
+      "optional": false,
+      "scope": "Owned opaque identifiers",
+      "rationale": "Owned opaque identifiers"
+    },
+    {
+      "id": "audit",
+      "interface": "evidence-intake",
+      "optional": false,
+      "scope": "Independent accountable evidence",
+      "rationale": "Independent accountable evidence"
+    },
+    {
+      "id": "message-queue",
+      "interface": "message-handoff",
+      "optional": true,
+      "scope": "Selected distribution of committed position events",
+      "rationale": "Selected distribution of committed position events",
+      "absenceMode": "Native catalogue and durable outbox remain authoritative; distributed handoff unavailable."
+    },
+    {
+      "id": "logging",
+      "interface": "diagnostic-intake",
+      "optional": false,
+      "scope": "Structured diagnostic binding",
+      "rationale": "Structured diagnostic binding"
+    },
+    {
+      "id": "qualification",
+      "interface": "scheme-definition",
+      "optional": true,
+      "scope": "Coded qualification criteria",
+      "rationale": "Coded qualification criteria",
+      "absenceMode": "Descriptive skill and experience criteria remain available; hold affected coded approvals."
+    },
+    {
+      "id": "legal-compliance",
+      "interface": "qualified-constraint",
+      "optional": true,
+      "scope": "Qualified applicable legal restrictions",
+      "rationale": "Qualified applicable legal restrictions",
+      "absenceMode": "Refuse actions requiring unavailable legal qualification; unaffected catalogue operations remain available."
+    },
+    {
+      "id": "legal-compliance",
+      "interface": "hold-instruction",
+      "optional": true,
+      "scope": "Applicable preservation and disposition controls",
+      "rationale": "Applicable preservation and disposition controls",
+      "absenceMode": "Refuse affected disposition."
+    },
+    {
+      "id": "privacy",
+      "interface": "disclosure-constraint",
+      "optional": false,
+      "scope": "Operational disclosure",
+      "rationale": "Operational disclosure"
+    },
+    {
+      "id": "privacy",
+      "interface": "retention-coordination",
+      "optional": false,
+      "scope": "Operational lifecycle and rights",
+      "rationale": "Operational lifecycle and rights"
+    },
+    {
+      "id": "integrations",
+      "interface": "synchronisation",
+      "optional": true,
+      "scope": "Selected external catalogue mode",
+      "rationale": "Selected external catalogue mode",
+      "absenceMode": "Native catalogue unaffected."
+    },
+    {
+      "id": "integrations",
+      "interface": "provider-operation",
+      "optional": true,
+      "scope": "Selected scoped source operation",
+      "rationale": "Selected scoped source operation",
+      "absenceMode": "Native catalogue unaffected."
+    },
+    {
+      "id": "theme-manager",
+      "interface": "effective-theme",
+      "optional": true,
+      "scope": "Optional presentation",
+      "rationale": "Optional presentation",
+      "absenceMode": "Headless unaffected; no unthemed workspace."
+    },
+    {
+      "id": "ui",
+      "interface": "component-library",
+      "optional": true,
+      "scope": "Optional presentation",
+      "rationale": "Optional presentation",
+      "absenceMode": "Headless unaffected; selected workspace unavailable."
+    },
+    {
+      "id": "help",
+      "interface": "contextual-help",
+      "optional": true,
+      "scope": "Selected contextual resolution",
+      "rationale": "Selected contextual resolution",
+      "absenceMode": "Native help resource contribution and headless unaffected."
+    },
+    {
+      "id": "localisation",
+      "interface": "translation-request",
+      "optional": true,
+      "scope": "Selected assisted content translation",
+      "rationale": "Selected assisted content translation",
+      "absenceMode": "Manual draft translation and approved originals remain available."
+    },
+    {
+      "id": "workflow",
+      "interface": "approval-outcome",
+      "optional": true,
+      "scope": "Selected governed approval condition",
+      "rationale": "Selected governed approval condition",
+      "absenceMode": "Refuse operations that require unavailable completion evidence."
+    },
+    {
+      "id": "workflow",
+      "interface": "procedure-requirement-evidence",
+      "optional": true,
+      "scope": "Selected governed procedural condition",
+      "rationale": "Selected governed procedural condition",
+      "absenceMode": "Refuse affected operation until verified."
+    },
+    {
+      "id": "scheduler",
+      "interface": "occurrence-dispatch",
+      "optional": true,
+      "scope": "Selected unattended relay and retention scans",
+      "rationale": "Selected unattended relay and retention scans",
+      "absenceMode": "Manual bounded invocation and effective-time query semantics remain available."
+    },
+    {
+      "id": "scheduler",
+      "interface": "schedule-registration",
+      "optional": true,
+      "scope": "Selected unattended relay and retention scans",
+      "rationale": "Selected unattended relay and retention scans",
+      "absenceMode": "Manual bounded invocation remains available."
+    },
+    {
+      "id": "caching",
+      "interface": "cache-read",
+      "optional": true,
+      "scope": "Selected immutable edition projection",
+      "rationale": "Selected immutable edition projection",
+      "absenceMode": "Direct authoritative query."
+    },
+    {
+      "id": "caching",
+      "interface": "cache-write",
+      "optional": true,
+      "scope": "Selected immutable edition projection",
+      "rationale": "Selected immutable edition projection",
+      "absenceMode": "Direct authoritative query."
+    },
+    {
+      "id": "caching",
+      "interface": "cache-invalidation",
+      "optional": true,
+      "scope": "Selected immutable edition projection",
+      "rationale": "Selected immutable edition projection",
+      "absenceMode": "Suppress invalid or unconfirmed projections; direct query."
+    }
+  ],
+  "relationships": [
+    {
+      "target": "audit",
+      "type": "information-exchange",
+      "rationale": "Source-owned public cooperation; see canonical record."
+    },
+    {
+      "target": "configuration",
+      "type": "information-exchange",
+      "rationale": "Source-owned public cooperation; see canonical record."
+    },
+    {
+      "target": "employment",
+      "type": "information-exchange",
+      "rationale": "Source-owned public cooperation; see canonical record."
+    },
+    {
+      "target": "identity",
+      "type": "information-exchange",
+      "rationale": "Source-owned public cooperation; see canonical record."
+    },
+    {
+      "target": "integrations",
+      "type": "information-exchange",
+      "rationale": "Source-owned public cooperation; see canonical record."
+    },
+    {
+      "target": "legal-compliance",
+      "type": "information-exchange",
+      "rationale": "Source-owned public cooperation; see canonical record."
+    },
+    {
+      "target": "localisation",
+      "type": "information-exchange",
+      "rationale": "Source-owned public cooperation; see canonical record."
+    },
+    {
+      "target": "logging",
+      "type": "information-exchange",
+      "rationale": "Source-owned public cooperation; see canonical record."
+    },
+    {
+      "target": "message-queue",
+      "type": "information-exchange",
+      "rationale": "Source-owned public cooperation; see canonical record."
+    },
+    {
+      "target": "privacy",
+      "type": "information-exchange",
+      "rationale": "Source-owned public cooperation; see canonical record."
+    },
+    {
+      "target": "qualification",
+      "type": "information-exchange",
+      "rationale": "Source-owned public cooperation; see canonical record."
+    },
+    {
+      "target": "recruitment",
+      "type": "information-exchange",
+      "rationale": "Source-owned public cooperation; see canonical record."
+    },
+    {
+      "target": "reporting",
+      "type": "information-exchange",
+      "rationale": "Source-owned public cooperation; see canonical record."
+    },
+    {
+      "target": "scheduler",
+      "type": "information-exchange",
+      "rationale": "Source-owned public cooperation; see canonical record."
+    },
+    {
+      "target": "search",
+      "type": "information-exchange",
+      "rationale": "Source-owned public cooperation; see canonical record."
+    },
+    {
+      "target": "workflow",
+      "type": "information-exchange",
+      "rationale": "Source-owned public cooperation; see canonical record."
+    }
+  ],
+  "governingDecisions": [
+    "ADR-0001",
+    "ADR-0011",
+    "ADR-0012",
+    "ADR-0016",
+    "ADR-0018",
+    "ADR-0019",
+    "ADR-0022"
+  ],
+  "unresolvedRelationships": [
+    {
+      "description": "Policy discovery registration (ADR-0018)",
+      "reason": "Accepted inventory has not registered Policy. Section 5 defines the conditional evaluation contract, ownership, facts, decision, evidence and refusal semantics. Register its discovery relationship when accepted; bind the conforming public contract before affected operational use."
+    }
+  ]
+}
